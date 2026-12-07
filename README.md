@@ -89,64 +89,6 @@ All paths are centralized in [`config.py`](config.py) — edit `DATA_ROOT` (and 
 
 [`config.py`](config.py) holds the machine-specific paths and the shared physical/model constants (image size, diffusion steps, process bounds, descriptor dimension). The microstructure-analysis scripts (`width_extraction.py`, `s2_curve.py`, `glcm_feature.py`) are standalone and keep their own path variables at the top of each file.
 
-## Usage
-
-### 1. Train the conditional DDPM
-
-```bash
-python ddpm/train_ddpm.py
-```
-
-Checkpoints and the loss curve are written to `CHECKPOINT_DIR`. The EMA checkpoint at epoch 800 is used later for sampling.
-
-### 2. Extract DenseNet121 descriptors
-
-```bash
-python features/densenet_feature_extraction.py
-```
-
-Writes `X_features.npy`, `Y_labels.npy`, and `X_processes.npy` to `FEATURE_DIR`.
-
-### 3. Nested LOO cross-validation (model selection)
-
-```bash
-python regression/svr_nested_loo.py
-```
-
-Reports the unbiased LOO metrics, selects the consensus hyperparameters, and saves the intermediate deployment models (`DEPLOY_*.pkl`) plus the feature-stability table.
-
-### 4. Train the final deployment models
-
-```bash
-python regression/svr_final_deploy.py
-```
-
-Saves `Final_Yield_Strength.pkl` and `Final_Elongation.pkl` (used by the virtual lab) together with the PCA scree plot and parity plots.
-
-### 5. 8:2 split + ablation (Fig. 6)
-
-```bash
-python regression/ablation_8_2.py
-```
-
-### 6. NSGA-II multi-objective optimization (Fig. 7)
-
-```bash
-python optimization/nsga2_optimizer.py
-```
-
-Requires the trained DDPM checkpoint, the DenseNet121 weights, and the two deployed SVR models. To restart from scratch, delete `nsga2_state.pkl` in `NSGA2_OUTPUT_DIR`.
-
-### 7. Microstructure validation (Fig. 5)
-
-```bash
-python microstructure_analysis/width_extraction.py   # Fig. 5(b, c)
-python microstructure_analysis/s2_curve.py           # Fig. 5(d)
-python microstructure_analysis/glcm_feature.py       # Fig. 5(e–h)
-```
-
----
-
 ## Notes on reproducibility
 
 * All model definitions are kept in `common/` so that the training and inference code paths cannot drift from each other.
