@@ -101,17 +101,4 @@ All paths are centralized in [`config.py`](config.py) — edit `DATA_ROOT` (and 
 
 This project is licensed under the [MIT License](LICENSE).
 
-## Citation
-
-If you use this code in your research, please cite the corresponding paper (update the fields once published):
-
-```bibtex
-@article{qin2026high,
-  title   = {High-temperature titanium alloy design via microstructure-centered multimodal machine learning},
-  author  = {Qin, Hao and Liao, Weijie and Jiang, Yuan and Wang, Jun and Li, Jinshan and Yuan, Ruihao},
-  journal = {TODO},
-  year    = {TODO},
-  doi     = {TODO}
-}
-```
 
